@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fundraiser World Map</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+  />
+
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+    #map {
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Optional: style popup text */
+    .popup-content a {
+      color: #d00;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .popup-content a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="map"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Create world map
+    var map = L.map('map', {
+      worldCopyJump: true
+    }).setView([0, 0], 2);
+
+    // Add free OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // ---- Fundraiser Location ----
+    // Brazil - example coordinates near Amazon region
+    var brazilCoords = [-3.4653, -62.2159];
+
+    var marker = L.marker(brazilCoords).addTo(map);
+
+    // HTML for popup
+    var popupHTML = `
+      <div class="popup-content">
+        <h3>Forest Fires in Brazil</h3>
+        <p>Support Indigenous Fire Brigade efforts to fight forest fires in the Amazon.</p>
+        <a href="https://www.justgiving.com/campaign/indigenousfirebrigade?utm_medium=CA&utm_source=CL" target="_blank">
+          🔗 Donate to the Fundraiser
+        </a>
+      </div>
+    `;
+
+    marker.bindPopup(popupHTML);
+
+    // --- Hover behavior (open popup on hover, close when not hovering) ---
+    marker.on('mouseover', function () {
+      this.openPopup();
+    });
+
+    marker.on('mouseout', function () {
+      this.closePopup();
+    });
+  </script>
+</body>
+</html>
